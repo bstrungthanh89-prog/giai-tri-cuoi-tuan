@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Giải trí cuối tuần</title>
+<meta name="claude:search" content="Giải trí cuối tuần: Quầy xem bàn tay, tác giả Trung Thành. Trò chơi đọc bàn tay hình vẽ bằng tiếng Việt. Người chơi chạm tìm gò, đường chỉ và ngón tay, giải mã bàn tay ngẫu nhiên của khách theo từng lớp, hoặc tự nặn một bàn tay để xem lời đọc. Bàn tay vẽ trên nền đỏ son. Game đố vui, chỉ tay, tướng tay, palmistry quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+:root{--red:#bf2f2a;--deep:#8f1c1f;--ink:#34100f;--paper:#fff8f4;--rose:#ffd9cc;--teal:#0a6561;--skin:#ffd2b3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--red);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:12px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--teal)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{max-width:1120px;margin:auto;padding:14px 16px 10px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;color:#fff}
+h1{font-size:clamp(26px,4vw,38px)}
+.by{margin:2px 0 0;font-size:16px}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{background:var(--deep);color:#fff;border:0;padding:8px 14px;font-weight:600}
+nav button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+</style>
+<header><div><h1>Giải trí cuối tuần</h1><p class="by">Quầy xem bàn tay. Tác giả: <b>Trung Thành</b></p></div>
+<nav aria-label="Chế độ chơi"><button id="m-tim" data-m="tim">Tìm vị trí</button><button id="m-giai" data-m="giai">Giải mã khách</button><button id="m-nan" data-m="nan">Nặn bàn tay</button></nav></header>
+<style>
+main{max-width:1120px;margin:auto;padding:0 16px 28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:start}
+#stage{position:relative;border-radius:22px;overflow:hidden;background:var(--deep)}
+#stage svg{display:block;width:100%;height:min(76vh,640px)}
+#who{position:absolute;left:14px;top:10px;color:#fff;font-weight:600;max-width:60%;font-size:15px}
+#pts{position:absolute;right:14px;top:8px;color:#fff;text-align:right;font-size:14px}
+#pts b{display:block;font:700 24px/1 "Baloo 2",sans-serif}
+#panel{background:var(--paper);border-radius:22px;padding:20px}
+#panel h2{font-size:clamp(20px,2.4vw,26px);margin:6px 0 12px}
+#panel p{margin:0 0 12px}
+.dots{display:flex;gap:6px}.dots i{flex:1;height:8px;border-radius:4px;background:var(--rose)}.dots .ok{background:var(--teal)}.dots .no{background:var(--red)}.dots .now{background:var(--ink)}
+.opts{display:grid;gap:8px}
+.opts button{background:#fff;border:2px solid var(--rose);padding:10px 14px;text-align:left}
+.opts button:hover:enabled{border-color:var(--ink)}
+.opts .ok{background:var(--teal);border-color:var(--teal);color:#fff}.opts .no{background:var(--rose);border-color:var(--red)}
+.opts button:disabled{cursor:default}
+.fb{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--rose)}
+.fb small{display:block;font-size:13px;margin-top:4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.go{background:var(--red);color:#fff;border:0;padding:10px 20px;font-weight:600}
+.alt{background:none;border:2px solid var(--ink);padding:8px 16px;font-weight:500}
+.seg{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.seg button,.chips button{background:#fff;border:2px solid var(--rose);padding:6px 12px;font-size:15px}
+.seg [aria-pressed=true],.chips [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+fieldset{border:0;padding:0;margin:0 0 12px}legend{font-weight:600;padding:0 0 4px}.chips{display:flex;flex-wrap:wrap;gap:6px}
+#read p{margin:0 0 8px}
+footer{max-width:1120px;margin:auto;padding:0 16px 24px;color:#fff;font-size:14px}
+.hit{cursor:pointer}.hit:hover{fill:#0a656133}.lhit:hover{stroke:#0a656144}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr);gap:10px}#stage svg{height:min(42vh,380px)}#panel{padding:14px}header{padding-top:10px}nav{width:100%}nav button{flex:1;padding:6px 4px;font-size:14px}.nan #stage{position:sticky;top:0;z-index:2}.nan #stage svg{height:36vh}}
+</style>
+<main id="app"><section id="stage" aria-label="Bàn tay hình vẽ"><svg id="hand" viewBox="0 0 400 570" role="group" aria-label="Lòng bàn tay trái"></svg><div id="who"></div><div id="pts"></div></section>
+<section id="panel" aria-live="polite"></section></main>
+<footer>Trò chơi tìm hiểu văn hóa xem tướng tay. Lời đọc lấy từ sách xưa, không phải dự báo thật và không dùng để đoán bệnh. Số trang là trang của file PDF.</footer>
+<script>
+{
+const $=s=>document.querySelector(s),R=a=>a[Math.random()*a.length|0],mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const S=(b,p)=>({P:'Tiếng nói của bàn tay',D:'Kinh nghiệm xem chỉ tay',M:'Mật mã bàn tay',T:'Tìm hiểu bàn tay toàn thư',R:'Bí mật bàn tay bạn gái'})[b]+', tr. '+p;
+// n: điều nhìn thấy, y: ý nghĩa, g: cụm ngắn để ghép lời đọc, s: nguồn
+const TAY={vuong:{n:'Ngón vuông',y:'Thực tế, kỷ luật, giỏi tổ chức',g:'thực tế, có tổ chức',s:S('P',23)},
+nhon:{n:'Ngón nhọn',y:'Trực giác mạnh, mơ mộng, ít thực tế',g:'mơ mộng, giàu trực giác',s:S('P','21–22')},
+non:{n:'Ngón chóp nón',y:'Yêu cái đẹp, cởi mở, thích hòa giải',g:'cởi mở, yêu cái đẹp',s:S('P','24–25')},
+be:{n:'Ngón bè',y:'Ưa hành động, tự tin, không ngồi yên',g:'ưa hành động, tự tin',s:S('P',25)}};
+const GO={moc:{n:'Gò Mộc tinh',x:138,q:274,r:23,y:'Hoài bão, muốn dẫn dắt người khác',g:'hoài bão và quyền dẫn dắt',s:S('P',82)},
+tho:{n:'Gò Thổ tinh',x:184,q:263,r:21,y:'Nghiêm nghị, trầm lặng, hay suy tư',g:'sự chiêm nghiệm, tìm hiểu số phận',s:S('P',83)},
+duong:{n:'Gò Thái dương',x:230,q:267,r:21,y:'Nghệ thuật, danh tiếng, cái đẹp',g:'nghệ thuật và danh tiếng',s:S('P',84)},
+thuy:{n:'Gò Thủy tinh',x:273,q:285,r:20,y:'Khôn khéo, ăn nói, giỏi giao dịch',g:'giao tiếp và buôn bán',s:S('P',85)},
+thaiam:{n:'Gò Thái âm',x:266,q:408,r:31,y:'Tưởng tượng, mơ mộng, thích yên tĩnh',g:'trí tưởng tượng',s:S('P','88–89')},
+kim:{n:'Gò Kim tinh',x:147,q:388,r:34,y:'Tình cảm dồi dào, thương người, yêu đời',g:'tình cảm và niềm vui sống',s:S('P',90)}};
+const GO2={hoaD:{n:'Gò Hỏa tinh dương',x:131,q:321,r:16,y:'Can đảm, tự tin, tiến tới',s:S('P',81)},hoaA:{n:'Gò Hỏa tinh âm',x:281,q:343,r:20,y:'Sức chiến đấu, bền bỉ, nhẫn nại',s:S('P','80, 87')},dong:{n:'Cánh đồng Hỏa tinh',x:214,q:360,r:24,y:'Chỗ trũng giữa lòng tay, “bãi chiến trường của cuộc đời”',s:S('P',81)}};
+const TRI={thang:{n:'Trí đạo thẳng, dài',d:'M110 316C160 314 215 330 276 347',y:'Nghĩ logic, làm việc theo kế hoạch',g:'suy nghĩ logic, từng bước chắc chắn',s:S('M',99)},
+cong:{n:'Trí đạo cong xuống gò Thái âm',d:'M110 316C165 312 226 340 258 398',y:'Giàu tưởng tượng, có khiếu văn chương nghệ thuật',g:'suy nghĩ bằng hình ảnh, giàu tưởng tượng',s:S('M',99)+'; '+S('D',276)},
+ngan:{n:'Trí đạo quá ngắn',d:'M110 316C140 314 160 318 180 324',y:'Thiếu lo xa, nghĩ chưa kỹ đã làm',g:'quyết nhanh, ít lo xa',s:S('D',64)}};
+const TAM={giua:{n:'Tâm đạo dừng dưới ngón giữa',d:'M304 312C270 318 215 316 190 291',y:'Trong tình cảm thường thiên về mình',g:'yêu nhưng hay nghĩ cho mình trước',s:S('P',157)},
+khe:{n:'Tâm đạo lên kẽ ngón trỏ và ngón giữa',d:'M304 312C260 320 185 314 162 258',y:'Tình cảm sâu, thực tế, biết giữ hạnh phúc',g:'yêu sâu và thực tế',s:S('D',78)},
+tro:{n:'Tâm đạo vòng tới gốc ngón trỏ',d:'M304 312C250 322 165 312 136 258',y:'Yêu theo lý tưởng, bao dung',g:'yêu theo lý tưởng, bao dung',s:S('P',158)}};
+const GOC={cotay:{n:'Định mệnh mọc từ cổ tay',d:'M208 468C207 420 200 340 187 288',y:'Tự lập thân từ khi còn trẻ',g:'tự lập từ sớm',s:S('D',110)},
+thaiam:{n:'Định mệnh mọc từ gò Thái âm',d:'M262 432C236 420 203 360 187 288',y:'Được người ngoài giúp đỡ, quan hệ rộng',g:'hay gặp người giúp đỡ',s:S('M',118)},
+sinh:{n:'Định mệnh mọc từ Sinh đạo',d:'M187 412C194 385 196 335 187 288',y:'Thành công nhờ lao động nghiêm túc của bản thân',g:'đi lên bằng chính sức mình',s:S('P',169)}};
+const TUOI={a:{n:'Đứt ở nửa dưới',h:396,y:'Khoảng 20 tuổi'},b:{n:'Đứt ở chỗ gặp Trí đạo',h:327,y:'Khoảng 30–35 tuổi'},c:{n:'Đứt ở chỗ gặp Tâm đạo',h:304,y:'Khoảng 40–45 tuổi'}};
+for(const k in TUOI)TUOI[k].s=S('P','166–167');
+const DAU={tam:{n:'Tam giác',d:'M0-10L10 8H-10Z'},sao:{n:'Ngôi sao',d:'M-10 0H10M-6-9L6 9M6-9L-6 9'},thap:{n:'Chữ thập',d:'M-9 0H9M0-10V10'},dao:{n:'Hòn đảo',d:'M0-12C10-5 10 5 0 12C-10 5-10-5 0-12Z'},luoi:{n:'Hình lưới',d:'M-10-4H10M-10 4H10M-4-10V10M4-10V10'}};
+const ND={tam:{moc:['Thu hút được nhiều thiện cảm','D',211],duong:['Nổi danh nhờ tài riêng','D',211],thuy:['Khéo ngoại giao','P',87],thaiam:['Mơ ước nhưng thực tế, không viển vông','D',212],kim:['Tình cảm trong sáng','D',211]},
+sao:{moc:['Hoài bão được thỏa, có danh giá','P',83],duong:['Tài năng nở rộ nhưng hao sức, vất vả','D',202],thuy:['Toại nguyện về buôn bán, du lịch','D',202],thaiam:['Thành công nhờ trí tưởng tượng','D',202],kim:['Có tài lôi cuốn, gây cảm tình','D',202]},
+thap:{moc:['Công danh, sự nghiệp hợp ý','D',208],tho:['Buồn lo, mất tin tưởng','D',208],duong:['Bị cản trở, khó phát huy tài','D',208],thaiam:['Mơ mộng quá thành nói quá','D',208]},
+dao:{moc:['Vấp trên đường công danh vì tự kiêu','D',219],duong:['Danh tiếng bị sứt mẻ','D',219],thuy:['Làm ăn trắc trở','D',219],kim:['Tình cảm gặp trở ngại','D',219]},
+luoi:{moc:['Vượt được trở ngại, công danh may mắn','D',214],tho:['Buồn bã, lo rầu','D',214],duong:['Tự cao về tài mình, hấp tấp','D',214],thuy:['Dễ mờ mắt vì lợi','D',214]}};
+const DUONG={sinh:{n:'Sinh đạo',y:'Sức sống, độ bền của cơ thể',s:S('P',132)},tri:{n:'Trí đạo',y:'Cách suy nghĩ và ý chí',s:S('P',144)},tam:{n:'Tâm đạo',y:'Tình cảm, cách yêu thương',s:S('P',155)},goc:{n:'Đường Định mệnh',y:'Đường đời, sự nghiệp',s:S('P',166)},duong:{n:'Đường Thái dương',y:'Thành công, tiếng tăm',s:S('P',178)},giac:{n:'Đường Trực giác',y:'Sự nhạy bén, linh cảm',s:S('P',187)}};
+const NGON={cai:{n:'Ngón cái',y:'Ý chí, lý trí, chính bản thân người đó',s:S('P',50)},tro:{n:'Ngón trỏ',y:'Uy quyền, chỉ đường, ra lệnh',s:S('P',57)},giua:{n:'Ngón giữa',y:'Định mệnh, tính nghiêm túc',s:S('P',6)},nhan:{n:'Ngón đeo nhẫn',y:'Tài hoa, nghệ thuật, cái đẹp',s:S('P',60)},ut:{n:'Ngón út',y:'Hùng biện, khéo léo, mưu mẹo',s:S('P',62)}};
+const SINH='M110 319C162 320 192 356 187 404C184 430 176 448 168 464',PHU={duong:'M236 424C240 380 238 330 231 290',giac:'M214 452C244 410 266 360 273 306'};
+
+/* ---- vẽ ---- */
+const NG=[['tro',136,268,142,42,-5],['giua',184,256,166,43,-1],['nhan',231,260,150,41,3],['ut',274,280,116,35,9],['cai',146,404,166,50,-44]];
+const fin=(L,w,t)=>{const a=w/2,l=-L;
+ if(t==='vuong')return`M${-a} 20V${l+9}Q${-a} ${l} ${-a+10} ${l}H${a-10}Q${a} ${l} ${a} ${l+9}V20Z`;
+ if(t==='nhon')return`M${-a} 20V${l*.45}C${-a} ${l*.75} ${-5} ${l*.9} 0 ${l-8}C5 ${l*.9} ${a} ${l*.75} ${a} ${l*.45}V20Z`;
+ if(t==='be')return`M${-a} 20L${-a*.86} ${l*.6}C${-a*.86} ${l*.75} ${-a*1.35} ${l*.82} ${-a*1.32} ${l+14}C${-a*1.2} ${l-3} ${a*1.2} ${l-3} ${a*1.32} ${l+14}C${a*1.35} ${l*.82} ${a*.86} ${l*.75} ${a*.86} ${l*.6}L${a} 20Z`;
+ return`M${-a} 20L${-a*.95} ${l*.5}C${-a*.9} ${l*.8} ${-a*.62} ${l} 0 ${l}C${a*.62} ${l} ${a*.9} ${l*.8} ${a*.95} ${l*.5}L${a} 20Z`};
+const PALM='M115 262C112 236 150 236 184 238C230 236 290 246 294 276C312 312 312 372 298 420C290 446 268 462 264 486V580H146V486C128 452 106 400 110 330Z';
+const at=(d,y)=>{const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',d);const L=p.getTotalLength();let b=0,m=1e9;for(let i=0;i<=80;i++){const q=p.getPointAtLength(L*i/80),e=Math.abs(q.y-y);if(e<m){m=e;b=L*i/80}}return{l:b,L,p:p.getPointAtLength(b)}};
+const COL=['#0a6561','#2d3f8a','#e8a019','#5b2a57'];
+function draw(h,o={}){
+ const f=NG.map(([k,x,y,L,w,a])=>({k,d:fin(L,w,h.tay),t:`translate(${x} ${y}) rotate(${a})`,L,w}));
+ const shapes=`<path d="${PALM}"/>`+f.map(e=>`<path d="${e.d}" transform="${e.t}"/>`).join('');
+ const ln=(k,d,x='')=>`<path d="${d}" fill="none" stroke="#7c2b20" stroke-linecap="round" stroke-width="${o.hi===k?7:4.2}" ${o.hi===k?'style="stroke:#0a6561"':''} ${x}/>`;
+ let s=`<defs><radialGradient id="g"><stop offset="0" stop-color="#ffeadb"/><stop offset=".6" stop-color="#ffb48e"/><stop offset="1" stop-color="#e98563" stop-opacity="0"/></radialGradient></defs>
+ <circle cx="200" cy="300" r="235" fill="#a82527"/><circle cx="200" cy="300" r="178" fill="#e2574a"/>
+ <g fill="#5e1213" opacity=".55" transform="translate(9 11)">${shapes}</g><g stroke="#34100f" stroke-width="7" stroke-linejoin="round">${shapes}</g><g fill="#ffd2b3">${shapes}</g>`;
+ // ngấn đốt ngón
+ s+=f.map(e=>`<g transform="${e.t}" stroke="#d98a69" stroke-width="2.5" stroke-linecap="round">${(e.k==='cai'?[.5]:[.02,.36,.68]).map(p=>`<path d="M${-e.w*.33} ${-e.L*p}q${e.w*.33} 5 ${e.w*.66} 0"/>`).join('')}</g>`).join('');
+ s+=`<path d="M150 478q54 13 110 0M150 487q54 13 110 0" stroke="#d98a69" stroke-width="2.5" fill="none"/>`;
+ const c=h.ao||COL[0];s+=`<path d="M128 520Q205 536 282 520L292 580H118Z" fill="${c}" stroke="#34100f" stroke-width="5"/><path d="M127 534Q205 550 284 534" stroke="#fff" stroke-width="4" stroke-dasharray="3 9" stroke-linecap="round" fill="none" opacity=".8"/>`;
+ if(h.go){const g=GO[h.go];s+=`<circle cx="${g.x}" cy="${g.q}" r="${g.r*1.45}" fill="url(#g)"/><path d="M${g.x-g.r*.95} ${g.q+g.r*.45}A${g.r*1.05} ${g.r*1.05} 0 0 0 ${g.x+g.r*.95} ${g.q+g.r*.45}" fill="none" stroke="#cf6d4b" stroke-width="3" stroke-linecap="round"/>${o.hi==='go'?`<circle cx="${g.x}" cy="${g.q}" r="${g.r+5}" fill="none" stroke="#0a6561" stroke-width="4"/>`:''}`}
+ if(o.all)s+=Object.entries({...GO,...GO2}).map(([,g])=>`<circle cx="${g.x}" cy="${g.q}" r="${g.r}" fill="#ffbf9c" stroke="#d98a69" stroke-dasharray="4 4"/>`).join('');
+ s+=ln('sinh',SINH)+ln('tri',TRI[h.tri].d)+ln('tam',TAM[h.tam].d);
+ if(o.all)s+=ln('duong',PHU.duong)+ln('giac',PHU.giac);
+ const d=GOC[h.goc].d;
+ if(h.tuoi){const q=at(d,TUOI[h.tuoi].h);s+=ln('goc',d,`stroke-dasharray="${Math.max(q.l-6,1)} 13 900" `).replace('stroke-linecap="round"','');s+=h.vuong?`<rect x="${q.p.x-10}" y="${q.p.y-10}" width="20" height="20" fill="none" stroke="#7c2b20" stroke-width="3"/>`:'';if(o.hi==='tuoi')s+=`<circle cx="${q.p.x}" cy="${q.p.y}" r="21" fill="none" stroke="#0a6561" stroke-width="4"/>`}else s+=ln('goc',d);
+ if(h.dau){const g=GO[h.dg];s+=`<g transform="translate(${g.x} ${g.q})"><path d="${DAU[h.dau].d}" fill="none" stroke="#ffd2b3" stroke-width="8" stroke-linejoin="round"/><path d="${DAU[h.dau].d}" fill="none" stroke="#2d3f8a" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>${o.hi==='dau'?'<circle r="21" fill="none" stroke="#0a6561" stroke-width="4"/>':''}</g>`}
+ if(o.hi==='tay')s+=f.slice(0,4).map(e=>`<g transform="${e.t}"><path d="M${-e.w*.75} ${-e.L*.72}V${-e.L-14}H${e.w*.75}V${-e.L*.72}" fill="none" stroke="#fff" stroke-width="3.5"/></g>`).join('');
+ // vùng chạm
+ if(o.hit==='go')s+=Object.entries({...GO,...GO2}).map(([k,g])=>`<circle class="hit" data-k="${k}" tabindex="0" role="button" aria-label="${o.done?g.n:'Một gò'}" cx="${g.x}" cy="${g.q}" r="${g.r+2}" fill="transparent"/>`).join('');
+ if(o.hit==='ngon')s+=f.map(e=>`<path class="hit" data-k="${e.k}" tabindex="0" role="button" aria-label="Một ngón tay" d="${e.d}" transform="${e.t}" fill="transparent"/>`).join('');
+ if(o.hit==='duong')s+=[['sinh',SINH],['tri',TRI[h.tri].d],['tam',TAM[h.tam].d],['goc',d],['duong',PHU.duong],['giac',PHU.giac]].map(([k,p])=>`<path class="hit lhit" data-k="${k}" tabindex="0" role="button" aria-label="Một đường chỉ" d="${p}" fill="none" style="fill:none" stroke="transparent" stroke-width="20"/>`).join('');
+ (o.tag||[]).forEach(([k,n,ok])=>{let x,y;const g=GO[k]||GO2[k],e=NG.find(e=>e[0]===k);if(o.hitk==='go'){x=g.x;y=g.q}else if(o.hitk==='ngon'){const r=e[5]*Math.PI/180;x=e[1]+Math.sin(r)*e[3]*.6;y=e[2]-Math.cos(r)*e[3]*.6}else[x,y]={sinh:[178,446],tri:[228,336],tam:[250,316],goc:[203,404],duong:[238,372],giac:[258,392]}[k];
+  const w=n.length*8.2+18;x=Math.min(Math.max(x,w/2+4),396-w/2);s+=`<g transform="translate(${x} ${y})" pointer-events="none"><rect x="${-w/2}" y="-14" width="${w}" height="28" rx="14" fill="${ok?'#0a6561':'#34100f'}" stroke="#fff" stroke-width="2"/><text y="5" text-anchor="middle" fill="#fff" font-size="15" font-weight="600" font-family="Be Vietnam Pro,system-ui,sans-serif">${n}</text></g>`});
+ $('#hand').innerHTML=s}
+
+/* ---- trạng thái ---- */
+let best={tim:0,giai:0};try{best={...best,...JSON.parse(localStorage.quayTay||'{}')}}catch{}
+const save=()=>{try{localStorage.quayTay=JSON.stringify(best)}catch{}};
+let mode='giai',lv=1,G=null,H={tay:'vuong',go:'moc',tri:'cong',tam:'khe',goc:'cotay',tuoi:'b',vuong:true,dau:'',dg:'moc',ao:COL[0]};
+const K=Object.keys,pts=(a,b)=>$('#pts').innerHTML=a==null?'':`<b>${a}</b>${b}`;
+const dots=(n,r)=>`<div class="dots" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i class="${r[i]===1?'ok':r[i]===0?'no':i===r.length?'now':''}"></i>`).join('')}</div>`;
+const KHACH=['Cô bán trà sen','Chú lái đò','Anh thợ mộc','Bà chủ hiệu vải','Cậu học trò','Chị thợ thêu','Ông thợ rèn','Cô gánh hát','Anh đưa thư','Bác nuôi ong','Chị chụp ảnh','Cậu thả diều'];
+function rnd(){const h={tay:R(K(TAY)),go:R(K(GO)),tri:R(K(TRI)),tam:R(K(TAM)),goc:R(K(GOC)),ao:R(COL),vuong:Math.random()<.5};
+ h.tuoi=h.goc==='sinh'?R(['b','c']):R(K(TUOI));h.dau=R(K(ND));h.dg=R(K(ND[h.dau]).filter(k=>!(k==='moc'&&h.tam==='tro')&&!(k==='tho'&&h.tam==='giua')));return h}
+const trai=h=>h.tay==='vuong'&&h.tri==='cong'?'Nền thực tế nhưng đầu óc bay bổng: sáng tạo mà vẫn biết tổ chức thực hiện.':h.tay==='nhon'&&h.tri==='thang'?'Nền mơ mộng nhưng nghĩ logic: có ước mơ và biết tự kéo mình về thực tế.':h.tay==='vuong'&&h.tri==='ngan'?'Nền có kỷ luật nhưng quyết vội: hợp việc có quy trình sẵn, cần tập lo xa.':'';
+const tom=h=>`Người ${TAY[h.tay].g}; động lực lớn nhất là ${GO[h.go].g}; ${TRI[h.tri].g}.`;
+
+/* ---- giải mã ---- */
+function newCase(){const h=rnd();G={h,who:R(KHACH),i:0,r:[],hint:0,steps:[['tay'],['tay','go','tri'],['tay','go','tri','tam','goc'],['tay','go','tri','tam','goc','tuoi','dau','tong']][lv],sc:0};ask()}
+function build(k){const h=G.h,T={tay:[TAY,'Nền: dáng đầu ngón cho biết đây là kiểu người nào?'],go:[GO,'Động lực: gò nổi nhất nói lên điều gì?'],tri:[TRI,'Đầu óc: nhìn Trí đạo (đường ngang ở giữa), người này nghĩ ra sao?'],tam:[TAM,'Tình cảm: nhìn chỗ kết thúc của Tâm đạo (đường ngang trên cùng), họ yêu thế nào?'],goc:[GOC,'Đường đời: đường Định mệnh (đường dọc) bắt đầu từ đâu, nhờ gì mà thành?'],tuoi:[TUOI,'Mốc tuổi: đường Định mệnh bị đứt, việc đổi hướng ứng khoảng nào?']}[k];
+ if(T){const c=T[0][h[k]],o=mix([c.y,...mix(K(T[0]).filter(x=>x!==h[k])).slice(0,3).map(x=>T[0][x].y)]);let e=c.n+'. '+c.y+'.';if(k==='tuoi')e+=h.vuong?' Có hình vuông ở chỗ đứt: dấu che chở, vượt qua được.':' Không có hình vuông che chở.';return{q:T[1],o:k==='tuoi'?K(TUOI).map(x=>TUOI[x].y):o,a:c.y,e,s:c.s,t:c.n}}
+ if(k==='dau'){const m=ND[h.dau][h.dg],O=[];for(const a in ND)for(const b in ND[a])if((a!==h.dau||b!==h.dg)&&(a===h.dau||b===h.dg))O.push(ND[a][b][0]);return{q:'Dấu hiệu màu xanh: ghép nghĩa của dấu với nghĩa của gò, ta được gì?',o:mix([m[0],...mix(O).slice(0,3)]),a:m[0],e:`${DAU[h.dau].n} trên ${GO[h.dg].n.replace("Gò","gò")}. ${m[0]}.`,s:S(m[1],m[2]),t:`${DAU[h.dau].n} trên ${GO[h.dg].n.replace("Gò","gò")}`}}
+ const v=(p,D)=>tom({...h,[p]:R(K(D).filter(x=>x!==h[p]))});return{q:'Tổng hợp: lời đọc nào khớp với bàn tay này?',o:mix([tom(h),v('tay',TAY),v('go',GO),v('tri',TRI)]),a:tom(h),e:trai(h)||'Các lớp thuận chiều nhau, chỉ cần ghép nền, động lực và cách nghĩ.',s:'Nguyên tắc: hình tay làm nền, đường chỉ bổ sung. '+S('T','305, 308'),t:[TAY[h.tay].n,GO[h.go].n,TRI[h.tri].n].join(', ')}}
+function ask(){const k=G.steps[G.i],b=G.cur=build(k);G.hint=0;const shown={...G.h};if(!G.steps.includes('dau'))shown.dau='';if(!G.steps.includes('tuoi'))shown.tuoi='';G.show=shown;draw(shown);
+ $('#who').textContent=G.who;pts(G.sc,'điểm · cao nhất '+best.giai);
+ $('#panel').innerHTML=seg()+dots(G.steps.length,G.r)+`<h2>${b.q}</h2><div class="opts">${b.o.map((x,i)=>`<button id="o${i}">${x}</button>`).join('')}</div><div id="fb"></div><div class="row"><button class="alt" id="hint">Gợi ý hình dạng</button></div>`;
+ b.o.forEach((x,i)=>$('#o'+i).onclick=()=>answer(i));$('#hint').onclick=()=>{G.hint=1;draw(G.show,{hi:k==='tong'?'':k});$('#fb').innerHTML=`<div class="fb">Đang thấy: <b>${b.t}</b>. Trả lời đúng sau gợi ý được 5 điểm.</div>`};bindSeg()}
+const seg=()=>`<div class="seg" role="group" aria-label="Mức độ">${['','Dễ, 3 lớp','Vừa, 5 lớp','Khó, 8 lớp'].map((t,i)=>i?`<button id="lv${i}" aria-pressed="${lv===i}">${t}</button>`:'').join('')}</div>`;
+const bindSeg=()=>[1,2,3].forEach(i=>$('#lv'+i).onclick=()=>{lv=i;newCase()});
+function answer(i){const b=G.cur,ok=b.o[i]===b.a,k=G.steps[G.i];G.r.push(ok?1:0);if(ok)G.sc+=G.hint?5:10;
+ b.o.forEach((x,j)=>{const e=$('#o'+j);e.disabled=true;if(x===b.a)e.className='ok';else if(j===i)e.className='no'});draw(G.show,{hi:k==='tong'?'':k});pts(G.sc,'điểm · cao nhất '+best.giai);
+ $('#hint').hidden=true;$('#fb').innerHTML=`<div class="fb"><b>${ok?'Đúng.':'Chưa đúng.'}</b> ${b.e}<small>${b.s}</small></div><div class="row"><button class="go" id="next">${G.i+1<G.steps.length?'Lớp tiếp theo':'Xem kết quả'}</button></div>`;
+ $('#next').onclick=()=>{G.i++;G.i<G.steps.length?ask():endCase()};$('#next').focus({preventScroll:true});$('#next').scrollIntoView({block:'nearest'})}
+const hang=p=>p>=.9?'Thầy tướng cao tay':p>=.6?'Trợ lý quầy xem tay':'Học trò mới vào nghề';
+function endCase(){const m=G.steps.length*10,n=G.sc>best.giai;if(n){best.giai=G.sc;save()}draw(G.show);pts(G.sc,'điểm · cao nhất '+best.giai);
+ $('#panel').innerHTML=seg()+dots(G.steps.length,G.r)+`<h2>${hang(G.sc/m)}: ${G.sc}/${m} điểm${n?', kỷ lục mới':''}</h2><p><b>Lời đọc cho ${G.who.toLowerCase()}</b></p><div id="read">${loi(G.show)}</div><div class="row"><button class="go" id="again">Mời khách tiếp theo</button></div>`;$('#again').onclick=newCase;bindSeg()}
+function loi(h){let s=`<p>${tom(h)}</p><p>Trong tình cảm, ${TAM[h.tam].g}. Đường đời: ${GOC[h.goc].g}.</p>`;if(trai(h))s+=`<p>${trai(h)}</p>`;
+ if(h.tuoi)s+=`<p>${TUOI[h.tuoi].y} có lần đổi hướng${h.vuong?', nhưng có dấu che chở nên vượt qua được':', phải tự xoay xở'}.</p>`;
+ if(h.dau){const m=ND[h.dau][h.dg];s+=`<p>${DAU[h.dau].n} trên ${GO[h.dg].n.replace("Gò","gò")}: ${m?m[0][0].toLowerCase()+m[0].slice(1):'sách không ghi rõ, hãy tự ghép nghĩa'}.</p>`}return s}
+
+/* ---- tìm vị trí ---- */
+const HT={tay:'non',tri:'thang',tam:'khe',goc:'cotay',ao:COL[1]};
+function newTim(){const A=[...Object.entries({...GO,...GO2}).map(([k,v])=>['go',k,v]),...Object.entries(DUONG).map(([k,v])=>['duong',k,v]),...Object.entries(NGON).map(([k,v])=>['ngon',k,v])];G={qs:mix(A).slice(0,10),i:0,r:[],sc:0,run:0};askTim()}
+function askTim(){const [t,k,v]=G.qs[G.i];$('#who').textContent='Chạm vào bàn tay';pts(G.sc,'điểm · cao nhất '+best.tim);draw(HT,{all:1,hit:t});
+ $('#panel').innerHTML=dots(10,G.r)+`<h2>Chạm vào ${({go:'gò',duong:'đường chỉ',ngon:'ngón tay'})[t]} chỉ về:</h2><p class="big" style="font-size:24px">${v.y}</p><div id="fb"><p>Đúng liên tiếp được cộng thêm điểm.</p></div>`;
+ document.querySelectorAll('.hit').forEach(e=>{e.onclick=()=>hit(e.dataset.k);e.onkeydown=x=>{if(x.key==='Enter'||x.key===' '){x.preventDefault();hit(e.dataset.k)}}})}
+function hit(p){const [t,k,v]=G.qs[G.i],D=t==='go'?{...GO,...GO2}:t==='duong'?DUONG:NGON,ok=p===k;G.r.push(ok?1:0);G.run=ok?G.run+1:0;if(ok)G.sc+=10+Math.min(G.run-1,5)*2;
+ draw(HT,{all:1,hi:t==='duong'?k:'',hitk:t,tag:ok?[[k,v.n,1]]:[[p,D[p].n,0],[k,v.n,1]]});pts(G.sc,'điểm · cao nhất '+best.tim);
+ $('#panel').querySelector('.dots').outerHTML=dots(10,G.r);$('#fb').innerHTML=`<div class="fb"><b>${ok?'Đúng.':'Chưa đúng.'}</b> ${ok?'':`Bạn chạm vào ${D[p].n}: ${D[p].y.toLowerCase()}. `}Đáp án là ${v.n[0].toLowerCase()+v.n.slice(1)}.<small>${v.s}</small></div><div class="row"><button class="go" id="next">${G.i<9?'Câu tiếp theo':'Xem kết quả'}</button></div>`;
+ $('#next').onclick=()=>{if(++G.i<10)return askTim();const n=G.sc>best.tim,d=G.r.reduce((a,b)=>a+b,0);if(n){best.tim=G.sc;save()}pts(G.sc,'điểm · cao nhất '+best.tim);$('#panel').innerHTML=dots(10,G.r)+`<h2>${hang(d/10)}: đúng ${d}/10 câu</h2><p>${G.sc} điểm${n?', kỷ lục mới':''}. ${d<8?'Chơi lại vài lượt để thuộc bản đồ bàn tay rồi hãy đón khách.':'Bạn đã thuộc bản đồ, sang giải mã khách được rồi.'}</p><div class="row"><button class="go" id="again">Chơi lại</button><button class="alt" id="to">Giải mã khách</button></div>`;$('#again').onclick=newTim;$('#to').onclick=()=>go('giai')};$('#next').focus({preventScroll:true});$('#next').scrollIntoView({block:'nearest'})}
+
+/* ---- nặn ---- */
+function nan(){$('#who').textContent='Bàn tay của bạn nặn';pts(null);draw(H);
+ const F=[['tay','Dáng ngón tay',K(TAY).map(k=>[k,TAY[k].n])],['go','Gò nổi nhất',K(GO).map(k=>[k,GO[k].n.slice(3)])],['tri','Trí đạo',[['thang','Thẳng, dài'],['cong','Cong xuống'],['ngan','Ngắn']]],['tam','Tâm đạo kết thúc ở',[['giua','Dưới ngón giữa'],['khe','Kẽ trỏ và giữa'],['tro','Gốc ngón trỏ']]],['goc','Định mệnh mọc từ',[['cotay','Cổ tay'],['thaiam','Gò Thái âm'],['sinh','Sinh đạo']]],['tuoi','Chỗ đứt trên Định mệnh',[['','Không đứt'],['a','Quanh 20'],['b','30–35'],['c','40–45']].filter(x=>!(x[0]==='a'&&H.goc==='sinh'))],['vuong','Hình vuông che chỗ đứt',[[true,'Có'],[false,'Không']]],['dau','Dấu hiệu',[['','Không có'],...K(DAU).map(k=>[k,DAU[k].n])]],['dg','Dấu nằm trên gò',H.dau?K(ND[H.dau]).map(k=>[k,GO[k].n.slice(3)]):[]]].filter(f=>f[2].length&&(f[0]!=='vuong'||H.tuoi));
+ $('#panel').innerHTML=`<h2>Lời đọc</h2><div id="read" class="fb" style="margin:0 0 14px">${loi(H)}</div><div class="row" style="margin:0 0 14px"><button class="go" id="rnd">Nặn ngẫu nhiên</button></div>`+F.map(([k,t,o])=>`<fieldset><legend>${t}</legend><div class="chips">${o.map(([v,n],i)=>`<button id="c-${k}-${i}" aria-pressed="${H[k]===v}">${n}</button>`).join('')}</div></fieldset>`).join('');
+ F.forEach(([k,,o])=>o.forEach(([v],i)=>{const id=`c-${k}-${i}`;$('#'+id).onclick=()=>{H[k]=v;if(H.goc==='sinh'&&H.tuoi==='a')H.tuoi='b';if(H.dau&&!ND[H.dau][H.dg])H.dg=K(ND[H.dau])[0];nan();$('#'+id)?.focus({preventScroll:true})}}));$('#rnd').onclick=()=>{H=rnd();nan()}}
+
+function go(m){mode=m;$('#app').className=m;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));({tim:newTim,giai:newCase,nan})[m]()}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.m));
+const start=d=>{if(d?.H)H=d.H;if(d?.lv)lv=d.lv;go(d?.mode||'giai')};
+window.claude?.hot?.snapshot?.(()=>({mode,lv,H}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script></body></html>
